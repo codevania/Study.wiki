@@ -1,1 +1,1 @@
-Welcome to the CSStudy wiki!
+Welcome to the Study wiki!
