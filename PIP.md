@@ -1,6 +1,6 @@
 개발 환경 설정 내역
 
-`
+```batch
 C:\Users\KTW-NEO>cd C:\Users\KTW-NEO\AppData\Local\Programs\Python\utils-1.0.1
 
 C:\Users\KTW-NEO\AppData\Local\Programs\Python\utils-1.0.1>pip install utils
@@ -282,4 +282,4 @@ Downloading tmp-18064-1-SHASUMS256.txt-6.1.4
 + electron@6.1.4
 + orca@1.2.1
 added 284 packages in 35.663s
-`
+```
