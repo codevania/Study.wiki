@@ -207,7 +207,7 @@ f = &AppendA;                                 // bind to a free function
 cout << f( test ) << endl;
 
 f = bind1st( mem_fun( &B::AppendB ), &b );
-cout << f( test ) << endl;	// bind to a member function
+cout << f( test ) << endl;	              // bind to a member function
 f = bind1st( mem_fun( &B::AppendB ), &der );
 cout << f( test ) << endl;                    // with virtual dispatch
 
