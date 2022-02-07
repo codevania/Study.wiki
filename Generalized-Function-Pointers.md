@@ -285,6 +285,12 @@ Herb Sutter (<www.gotw.ca>) is convener of the ISO C++ standards committee, auth
 <div markdown="1">
 
 ```cpp
+#include <type_traits>
+#include <iostream>
+#include <functional>
+
+using namespace std;
+
 string AppendA( string s ) { return s + 'a'; }
 
 class B {
