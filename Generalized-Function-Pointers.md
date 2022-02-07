@@ -19,7 +19,7 @@ unctions and functionlike things are everywhere: C++ has member functions, stati
 
 Calling a plain old function is easy:
 
-```
+```C++
 // Example 1(a): Calling a nonmember function
 //
 string AppendA( string s ) { return s + 'a'; }
@@ -33,7 +33,7 @@ cout << AppendA( test ) << endl;             // immediate call
 
 When it comes to using a function, however, it turns out that what and when to call aren't always decided at the same time. That is, a program may determine early on exactly which function needs to be called, long before it is ready to actually make the call; as noted in [2], a prime and common example is registering a callback function. In cases like that, we routinely know to squirrel away a reference to the function, typically by using a function pointer:
 
-```
+```C++
 // Example 1(a), continued
 //
 // Making a delayed call involves storing a pointer
@@ -49,7 +49,7 @@ This is handy and pretty flexible, in that **f** can be made to point to any non
 
 But of course the above method doesn't work for all functions and functionlike things. For example, what if we instead wanted to do this with a member function? "That's easy," someone might say, "we just have to store a member function pointer instead of a free function pointer, and then use it appropriately." That's true, and it means we would write code that looks something like this:
 
-```
+```C++
 // Example 1(b): Calling a member function
 //
 class B {
@@ -83,7 +83,7 @@ cout << (der.*f)( test ) << endl;             // ... another delayed call,
 
 That's fine, and this works, but note that it's already considerably less flexible than in Example 1(a). Why? Because the **f** in Example 1(b) can only be made to point to member functions of class **B** that take and return a **string**; this **f** can't be used to point to a member function of any other class, even if it otherwise has the right signature. While we're at it, note one more limitation: This **f** also doesn't carry around with it the knowledge of which **B** object to invoke. We can get rid of this last limitation, remembering the object on which the call should be made, by using the standard function binders:
 
-```
+```C++
 // Example 1(b), continued: Alternative, using binders
 //
 typedef binder1st<mem_fun1_t<string,B,string> > F2;
@@ -101,7 +101,7 @@ The type of **F2** is unfortunately ugly, and it still is limited to binding to 
 
 Of course, if the thing we wanted to call was actually a functor object, then none of the above options would work, this despite the fact that for immediate calls the functor can indeed be used seamlessly as though it were a function:
 
-```
+```C++
 // Example 1(c): Calling a functor
 //
 class C {
@@ -131,7 +131,7 @@ cout << f( test ) << endl;                    // ... make delayed call
 
 That covers nonmember functions, member functions, and functors. Finally, on a note that applies to all of these, what if you have a function (or functor) that you could call directly just fine, but the parameter types, although compatible, aren't quite identical? Consider a variant of Example 1(a):
 
-```
+```C++
 // Example 1(d): 1(a) with slightly different types
 //
 // A little class just to get some conversions happening
@@ -175,21 +175,21 @@ When something is genuinely and widely useful, and people keep reinventing the s
 
 The **function** template takes a function signature as its only required template parameter. (Following the practice of much of the rest of the standard library, it also takes an optional allocator template parameter, which I'm going to ignore henceforth.) Its declaration looks like this:
 
-```
+```C++
 template<typename Function, typename Allocator = std::allocator<void> >
 class function;
 ```
 
 How do you pass a function signature as a template parameter? The syntax may seem slightly odd at first, but once you've seen it it's just what you'd think:
 
-```
+```C++
 function< string (string) > f;                // can bind to anything that
                                               // takes and returns a string
 ```
 
 Any function or functor that is callable with the specified signature can be bound to the **function** object. In particular, the **function** object above can bind to all of the functions shown in the earlier examples, as demonstrated in Example 1(e):
 
-```
+```C++
 // Example 1(e): One function<> to bring them all,
 // and flexibly to bind them
 //
@@ -226,7 +226,7 @@ What if you want to write a function that returns a function? Today, you have tw
 
 Let's say you want to write an **arithmetic_operation** function whose purpose in life is to return a functor that can perform some appropriate operation on two ints, so that the calling code can store it and later invoke it at the appropriate time. The catch: It has to decide at runtime what kind of operation will be needed; perhaps you want to add, or perhaps you want to subtract, or multiply, or divide, and so on. The **arithmetic_operation** function should decide which is needed, create an appropriate functor (e.g, **std::plus<>, std::minus<>**, etc.), and return it - but then how do you write the return type of **arithmetic_operation**, when the functors being returned all have different types? What you need is a return type that can be constructed from any of those types of objects -- in this case, a **function<int (int, int)>**:
 
-```
+```C++
 // Example 2: Higher-order functions
 // (reproduced from [2], section Ib)
 //
