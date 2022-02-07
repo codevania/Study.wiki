@@ -277,3 +277,104 @@ In the next The New C++ column, I'll give a trip report on the April 2003 C++ st
 # About the Author
 
 Herb Sutter (<www.gotw.ca>) is convener of the ISO C++ standards committee, author of the acclaimed books Exceptional C++ and More Exceptional C++, and one of the instructors of The C++ Seminar (<www.gotw.ca/cpp_seminar>). In addition to his independent writing and consulting, he is also C++ community liaison for Microsoft.
+
+---
+
+<details>
+<summary>전체 예제 코드</summary>
+<div markdown="1">
+
+```cpp
+string AppendA( string s ) { return s + 'a'; }
+
+class B {
+public:
+    virtual string AppendB( string s ) { return s + 'b'; }
+};
+
+class Derived : public B {
+    string AppendB( string s ) { return s + "bDerived"; }
+};
+
+class C {
+public:
+    string operator()( string s ) { return s + 'c'; }
+};
+
+class Name {
+public:
+    Name( string s ) : s_( s ) { }
+    string Get() const { return s_; }
+
+private:
+    string s_;
+};
+
+const char* AppendD( const Name& s ) {
+    static string x;
+    x = s.Get() + 'd';
+    return x.c_str();
+}
+
+int main()
+{
+    {
+        string test = "test";
+        B b;
+        Derived der;
+
+        // Making an immediate call is easy:
+        //
+        cout << b.AppendB( test ) << endl;            // immediate call
+
+        // Making a delayed call involves storing a pointer
+        // (or reference) to the member function, and requires
+        // some appropriate object to call it on:
+        //
+        typedef string( B::* F )( string );
+        F f = &B::AppendB;                            // select function...
+        // ... later...
+        cout << ( b.*f )( test ) << endl;             // ... make delayed call
+        cout << ( der.*f )( test ) << endl;           // ... another delayed call,
+                                                      //   virtual dispatch works
+
+
+        typedef binder1st<mem_fun1_t<string, B, string> > F2;
+        F2 f2 = bind1st( mem_fun( &B::AppendB ), &b );
+        // ... later...
+        cout << f2( test ) << endl;                   // ... make delayed call
+
+        f2 = bind1st( mem_fun( &B::AppendB ), &der );
+        // ... later...
+        cout << f2( test ) << endl;                   // ... another delayed call,
+                                                      //  virtual dispatch works
+    }
+
+    {
+        string test = "test";
+        B b;
+        Derived der;
+        C c;
+
+        function< string( string )> f;                // can bind to anything that
+                                                      // takes and returns a string
+
+        f = &AppendA;                                 // bind to a free function
+        cout << f( test ) << endl;
+
+        f = bind1st( mem_fun( &B::AppendB ), &b );
+        cout << f( test ) << endl;	// bind to a member function
+        f = bind1st( mem_fun( &B::AppendB ), &der );
+        cout << f( test ) << endl;                    // with virtual dispatch
+
+        f = c;                                        // bind to a functor
+        cout << f( test ) << endl;
+
+        f = &AppendD;                                 // bind to a function with a
+        cout << f( test ) << endl;                    // different but compatible signature
+    }
+}
+```
+
+</div>
+</details>
