@@ -1,4 +1,14 @@
 
+UpdateLevelStreaming
+```cpp
+ 	UnrealEditor-Engine.dll!FWorldPartitionLevelHelper::CreateEmptyLevelForRuntimeCell(const UWorldPartitionRuntimeCell * Cell, const UWorld * InWorld, const FString & InWorldAssetName, UPackage * InPackage) Line 245	C++
+ 	UnrealEditor-Engine.dll!UWorldPartitionLevelStreamingDynamic::CreateRuntimeLevel() Line 148	C++
+ 	UnrealEditor-Engine.dll!UWorldPartitionLevelStreamingDynamic::RequestLevel(UWorld * InPersistentWorld, bool bInAllowLevelLoadRequests, ULevelStreaming::EReqLevelBlock InBlockPolicy) Line 256	C++
+ 	UnrealEditor-Engine.dll!ULevelStreaming::UpdateStreamingState::__l2::<lambda>() Line 872	C++
+ 	UnrealEditor-Engine.dll!ULevelStreaming::UpdateStreamingState(bool & bOutUpdateAgain, bool & bOutRedetermineTarget) Line 1097	C++
+ 	[Inline Frame] UnrealEditor-Engine.dll!FStreamingLevelPrivateAccessor::UpdateStreamingState(ULevelStreaming *) Line 749	C++
+>	UnrealEditor-Engine.dll!UWorld::UpdateLevelStreaming() Line 3897	C++
+```
 
 OnCellShown
 ```cpp
