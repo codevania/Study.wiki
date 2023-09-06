@@ -1,3 +1,15 @@
+AddUniqueStreamingLevel
+```cpp
+ 	UnrealEditor-Engine.dll!UWorld::AddUniqueStreamingLevel(ULevelStreaming * StreamingLevelToAdd) Line 3993	C++
+ 	[Inline Frame] UnrealEditor-Engine.dll!TCheckedPointerIterator<UWorldPartitionRuntimeCell const * const,int>::operator++() Line 215	C++
+ 	UnrealEditor-Engine.dll!UWorldPartitionStreamingPolicy::SetCellsStateToActivated(const TArray<UWorldPartitionRuntimeCell const *,TSizedDefaultAllocator<32>> & ToActivateCells) Line 902	C++
+>	UnrealEditor-Engine.dll!UWorldPartitionStreamingPolicy::UpdateStreamingState() Line 689	C++
+ 	UnrealEditor-Engine.dll!UWorldPartition::UpdateStreamingState() Line 1434	C++
+ 	UnrealEditor-Engine.dll!UWorldPartitionSubsystem::UpdateStreamingState() Line 347	C++
+ 	UnrealEditor-Engine.dll!UWorld::InternalUpdateStreamingState() Line 3839	C++
+ 	UnrealEditor-Engine.dll!UWorld::Tick(ELevelTick TickType, float DeltaSeconds) Line 1616	C++
+
+```
 
 UpdateLevelStreaming
 ```cpp
