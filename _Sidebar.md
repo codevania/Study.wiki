@@ -3,6 +3,8 @@
 [[Camera]]  
 ### World
 [[World Partition]]
+### Editor
+[[BrushEditing]]
 ### Misc
 [[Commandlet]]
 
