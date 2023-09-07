@@ -1,9 +1,8 @@
 # UE5
 ## GameFramework
 [[Camera]]  
-[[Camera]]
 ## World
-[[camera|camera]]
+[[World Partition]]
 ## Misc
 [Commandlet]
 
