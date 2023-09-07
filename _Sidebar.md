@@ -1,8 +1,8 @@
 # UE5
 ## GameFramework
-[Camera](https://github.com/codevania/Study/wiki/Camera)
+[[Camera]]
 ## World
-[[my camera|camera]]
+[[camera|camera]]
 ## Misc
 [Commandlet]
 
