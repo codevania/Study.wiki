@@ -2,7 +2,7 @@
 ## GameFramework
 [Camera](https://github.com/codevania/Study/wiki/Camera)
 ## World
-[Camera]
+[[my camera|camera]]
 ## Misc
 [Commandlet]
 
